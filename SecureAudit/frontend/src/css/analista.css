@@ -1,0 +1,71 @@
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 25px 0;
+}
+.step {
+  padding: 18px;
+  border: 1px solid #e1e9f3;
+  border-radius: 11px;
+  background: #fff;
+}
+.step-number {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #edf4fa;
+  color: #6a87a0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 850;
+  margin-bottom: 11px;
+}
+.step.done .step-number {
+  background: #e6f8ed;
+  color: #238b53;
+}
+.step.fail .step-number {
+  background: #ffebed;
+  color: #ca5962;
+}
+.step.skip .step-number {
+  background: #f0f3f7;
+  color: #a8b2c0;
+}
+.step strong {
+  display: block;
+  font-size: 12px;
+  color: #344c64;
+}
+.step small {
+  font-size: 11px;
+  color: #8091a6;
+}
+.step.running {
+  border-color: #65b7dc;
+  background: #f0f9ff;
+}
+.step.running .step-number {
+  background: #d9effa;
+  color: #087ca5;
+}
+.step.waiting .step-number {
+  color: #8294a6;
+}
+.eval-dots {
+  font-size: 14px;
+  letter-spacing: 1px;
+  animation: evalPulse 1s ease-in-out infinite;
+}
+@keyframes evalPulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eval-dots {
+    animation: none;
+  }
+}

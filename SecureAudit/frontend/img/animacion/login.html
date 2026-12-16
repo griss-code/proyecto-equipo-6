@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>SecureAudit — Panel animado</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font:
+        16px system-ui,
+        sans-serif;
+      background: #102236;
+      color: #f4f8fc;
+    }
+    .panel {
+      height: 100svh;
+      min-height: 420px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 48%, #183951 0%, #102236 67%);
+    }
+    .panel:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(#9acfe909 1px, transparent 1px),
+        linear-gradient(90deg, #9acfe909 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(ellipse, #000, transparent 76%);
+    }
+    svg {
+      width: min(90%, 720px);
+      max-height: 90vh;
+      position: relative;
+    }
+    .packet {
+      stroke-dasharray: 8 190;
+      animation: travel 4s linear infinite;
+    }
+    .p2 {
+      animation-delay: -1.3s;
+    }
+    .p3 {
+      animation-delay: -2.6s;
+    }
+    .pulse {
+      animation: pulse 4s ease-in-out infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .scan {
+      animation: scan 3s ease-in-out infinite;
+    }
+    .ring {
+      animation: ring 5s ease-out infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .r2 {
+      animation-delay: -2.5s;
+    }
+    @keyframes travel {
+      to {
+        stroke-dashoffset: -198;
+      }
+    }
+    @keyframes pulse {
+      50% {
+        opacity: 0.45;
+      }
+    }
+    @keyframes scan {
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: 0.3;
+      }
+      50% {
+        transform: translateY(39px);
+        opacity: 1;
+      }
+    }
+    @keyframes ring {
+      0% {
+        transform: scale(0.8);
+        opacity: 0.5;
+      }
+      100% {
+        transform: scale(1.25);
+        opacity: 0;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+      }
+    }
+  </style>
+  <main class="panel">
+    <svg
+      viewBox="0 0 700 660"
+      role="img"
+      aria-label="Animación conceptual de análisis, validación y ejecución aislada"
+    >
+      <defs>
+        <linearGradient id="tile" x2="0" y2="1">
+          <stop stop-color="#1d3a51" />
+          <stop offset="1" stop-color="#14283b" />
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="#35556a" stroke-width="1">
+        <path d="M350 94 605 240 605 420 350 566 95 420 95 240Z" opacity=".28" />
+        <path d="M350 128 575 258 575 402 350 532 125 402 125 258Z" opacity=".4" />
+        <circle cx="350" cy="330" r="155" class="ring" stroke="#3bd5e1" />
+        <circle cx="350" cy="330" r="155" class="ring r2" stroke="#3bd5e1" />
+      </g>
+      <g fill="none" stroke="#395d72" stroke-width="2">
+        <path d="M350 208V252" />
+        <path d="M210 380H260L292 350" />
+        <path d="M490 380H440L408 350" />
+        <path d="M350 408V470" />
+      </g>
+      <g fill="none" stroke="#50dce4" stroke-width="3" stroke-linecap="round">
+        <path class="packet" d="M350 208V252" />
+        <path class="packet p2" d="M210 380H260L292 350" />
+        <path class="packet p3" d="M408 350L440 380H490" />
+        <path class="packet" d="M350 408V470" />
+      </g>
+      <g font-family="system-ui,sans-serif" font-size="13" text-anchor="middle" fill="#b2c9da">
+        <g transform="translate(274 112)">
+          <rect width="152" height="96" rx="12" fill="url(#tile)" stroke="#416277" />
+          <path
+            d="m54 29-12 10 12 10m44-20 12 10-12 10M83 25 69 53"
+            fill="none"
+            stroke="#58d4df"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+          <text x="76" y="78">Código fuente</text>
+        </g>
+        <g transform="translate(58 330)">
+          <rect width="152" height="100" rx="12" fill="url(#tile)" stroke="#416277" />
+          <rect x="53" y="15" width="46" height="48" rx="5" fill="none" stroke="#74b8cf" />
+          <path d="M61 26H90M61 37H84M61 48H90" stroke="#74b8cf" stroke-width="2" />
+          <path class="scan" d="M47 18H105" stroke="#5df2e7" stroke-width="2" />
+          <text x="76" y="83">Análisis estático</text>
+        </g>
+        <g transform="translate(490 330)">
+          <rect width="152" height="100" rx="12" fill="url(#tile)" stroke="#416277" />
+          <path
+            d="m76 14 26 15v28L76 72 50 57V29Z M50 29 76 44 102 29M76 44V72"
+            fill="none"
+            stroke="#69c6da"
+            stroke-width="2"
+          />
+          <text x="76" y="87">Ejecución aislada</text>
+        </g>
+        <g transform="translate(274 470)">
+          <rect width="152" height="96" rx="12" fill="url(#tile)" stroke="#416277" />
+          <circle cx="76" cy="38" r="20" fill="#36c9c51a" stroke="#43d7d1" />
+          <path
+            d="m66 38 7 7 13-15"
+            fill="none"
+            stroke="#70efdf"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <text x="76" y="78">Solución confiable</text>
+        </g>
+      </g>
+      <rect
+        x="274"
+        y="254"
+        width="152"
+        height="154"
+        rx="28"
+        fill="#10283d"
+        stroke="#4e95a7"
+        stroke-width="1.5"
+      />
+      <g transform="translate(300 291)">
+        <path d="M29 0H65L37 48H0Z" fill="#36d6e4" />
+        <path d="M69 21H105L77 69H41Z" fill="#f4f8fc" />
+      </g>
+      <text
+        x="350"
+        y="387"
+        font-family="system-ui"
+        font-size="16"
+        font-weight="700"
+        fill="#f4f8fc"
+        text-anchor="middle"
+      >
+        Secure
+        <tspan fill="#36d6e4">Audit</tspan>
+      </text>
+      <g fill="#53dce1">
+        <circle cx="350" cy="230" r="3" class="pulse" />
+        <circle cx="244" cy="380" r="3" class="pulse" />
+        <circle cx="456" cy="380" r="3" class="pulse" />
+        <circle cx="350" cy="449" r="3" class="pulse" />
+      </g>
+      <text
+        x="350"
+        y="625"
+        font-family="system-ui"
+        font-size="12"
+        letter-spacing="3"
+        text-anchor="middle"
+        fill="#7898ad"
+      >
+        SEGURIDAD · CONTROL · VERIFICACIÓN
+      </text>
+    </svg>
+  </main>
+</html>

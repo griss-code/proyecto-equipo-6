@@ -1,0 +1,127 @@
+@media (max-width: 1120px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cols-2,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .login-art {
+    padding: 35px;
+  }
+  .login-panel {
+    padding: 35px;
+  }
+}
+@media (max-width: 800px) {
+  .login-shell {
+    grid-template-columns: 1fr;
+  }
+  .login-art {
+    display: none;
+  }
+  .login-panel {
+    min-height: 100vh;
+  }
+  .sidebar {
+    width: 74px;
+    flex-basis: 74px;
+  }
+  .side-brand {
+    padding: 0 16px;
+  }
+  .side-brand .side-label,
+  .side-caption,
+  .nav-button span,
+  .side-profile > div:not(.avatar),
+  .logout span {
+    display: none;
+  }
+  .nav-button {
+    justify-content: center;
+    padding: 13px 0;
+  }
+  .side-footer {
+    padding: 8px;
+  }
+  .side-profile {
+    justify-content: center;
+    padding: 8px;
+  }
+  .topbar {
+    padding: 0 20px;
+  }
+  .content {
+    padding: 25px 18px 55px;
+  }
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 510px) {
+  .sidebar {
+    display: none;
+  }
+  .topbar {
+    height: auto;
+    min-height: 70px;
+    gap: 7px;
+  }
+  .topbar-right {
+    flex-wrap: wrap;
+    justify-content: end;
+  }
+  .stat-grid,
+  .form-grid,
+  .report-summary,
+  .cols-equal {
+    grid-template-columns: 1fr;
+  }
+  .span-2 {
+    grid-column: 1;
+  }
+  .page-head {
+    align-items: stretch;
+  }
+  .demo-roles {
+    grid-template-columns: 1fr;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .kv {
+    grid-template-columns: 115px 1fr;
+  }
+  .art-step {
+    min-width: 100%;
+  }
+  .content {
+    padding: 19px 13px 45px;
+  }
+  .mobile-nav {
+    display: flex !important;
+  }
+}
+.mobile-nav {
+  display: none;
+  position: sticky;
+  top: 0;
+  background: #0d1c31;
+  padding: 8px;
+  gap: 5px;
+  overflow-x: auto;
+  z-index: 12;
+}
+.mobile-nav button {
+  color: #bed4e9;
+  background: transparent;
+  border: 0;
+  white-space: nowrap;
+  padding: 8px 9px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+.mobile-nav button.active {
+  background: #195274;
+  color: #fff;
+}
