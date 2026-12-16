@@ -1,0 +1,111 @@
+/* Presentación de entradas de prueba en múltiples líneas */
+.preserve-lines {
+  white-space: pre-line;
+  line-height: 1.7;
+}
+
+/* Selector de verificación de entradas */
+.verify-methods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+.verify-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  border: 1px solid #d9e5ee;
+  border-radius: 10px;
+  padding: 15px;
+  cursor: pointer;
+  background: #f9fcfe;
+  min-height: 73px;
+}
+.verify-option:has(input:checked) {
+  border-color: #2e8eb8;
+  background: #f0f8fc;
+  box-shadow: 0 0 0 1px #2e8eb830;
+}
+.verify-option input {
+  margin-top: 3px;
+  accent-color: #247fa4;
+}
+.verify-option strong {
+  display: block;
+  color: #273e56;
+  font-size: 13px;
+}
+.verify-option small {
+  display: block;
+  color: #798ca1;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+#custom-input-verifier[hidden] {
+  display: none !important;
+}
+@media (max-width: 650px) {
+  .verify-methods {
+    grid-template-columns: 1fr;
+  }
+}
+
+#create-incident-form .sa-row {
+  border: 1px solid #dce4ee;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 10px 0;
+  background: #f8fafc;
+}
+.sa-row .sa-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #213651;
+}
+.sa-fields,
+.sa-args {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 12px;
+}
+.sa-fields label,
+.sa-args label {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+}
+.sa-row .form-control {
+  margin-top: 6px;
+  background: white;
+}
+.sa-row .sa-args {
+  margin-bottom: 12px;
+}
+.sa-row:only-child [data-remove] {
+  display: none;
+}
+#create-incident-form .span-2 {
+  min-width: 0;
+}
+
+/* Numeración del código fuente de una solución */
+.code-block:has(.code-line) {
+  counter-reset: linea;
+  max-height: 560px;
+}
+.code-line::before {
+  counter-increment: linea;
+  content: counter(linea);
+  display: inline-block;
+  width: 34px;
+  margin-right: 14px;
+  color: #6d86a6;
+  text-align: right;
+  user-select: none;
+}

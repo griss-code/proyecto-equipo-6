@@ -1,0 +1,123 @@
+/* Ajustes de identidad: sin icono, eslogan ni accesos rápidos */
+.login-art {
+  background: #102339;
+  padding: 52px;
+}
+.logo-placeholder {
+  display: none;
+}
+.login-brand,
+.side-brand {
+  gap: 0;
+}
+.side-brand {
+  padding-left: 26px;
+}
+.stat-note {
+  display: none;
+}
+@media (max-width: 1080px) {
+  .login-shell {
+    grid-template-columns: 1fr;
+  }
+  .login-panel {
+    min-height: auto;
+    padding-bottom: 36px;
+  }
+  .login-content {
+    margin: 42px auto;
+  }
+  .login-art {
+    min-height: 520px;
+  }
+}
+@media (max-width: 900px) {
+  .login-art {
+    padding: 18px;
+  }
+  .login-visual {
+    padding: 20px 16px;
+  }
+  .anim-shell {
+    min-height: 410px;
+  }
+  .anim-node {
+    width: 136px;
+    padding: 12px;
+  }
+  .anim-node.n2 {
+    left: 18px;
+  }
+  .anim-node.n3 {
+    right: 18px;
+  }
+  .anim-connector.h1 {
+    left: 116px;
+    width: 90px;
+  }
+  .anim-connector.h2 {
+    right: 116px;
+    width: 90px;
+  }
+}
+@media (max-width: 800px) {
+  .side-brand {
+    padding: 0 12px;
+    justify-content: center;
+    font-size: 0;
+  }
+  .side-brand .sa-word {
+    display: none;
+  }
+  .topbar-right .top-user span:last-child {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 680px) {
+  .login-visual-copy {
+    display: block;
+  }
+  .login-visual-copy p {
+    margin-bottom: 14px;
+  }
+  .anim-shell {
+    min-height: 520px;
+  }
+  .anim-node.n1 {
+    top: 22px;
+  }
+  .anim-node.n2 {
+    left: 50%;
+    top: 118px;
+    transform: translateX(-50%);
+  }
+  .anim-node.n3 {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 122px;
+    transform: translateX(-50%);
+  }
+  .anim-node.n4 {
+    bottom: 24px;
+  }
+  .anim-connector.v1 {
+    top: 110px;
+    height: 78px;
+  }
+  .anim-connector.v2 {
+    bottom: 100px;
+    height: 78px;
+  }
+  .anim-connector.h1,
+  .anim-connector.h2,
+  .anim-ping.p2,
+  .anim-ping.p3,
+  .anim-orbit,
+  .anim-orbit-two {
+    display: none;
+  }
+}
